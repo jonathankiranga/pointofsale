@@ -148,6 +148,49 @@ if(isset($_POST['SaveRecon'])){
 }
 
 echo '<p class="page_title_text"><img src="css/'.$Theme.'/images/customer.png" title="' . _('Bank Reconciliation') .'" alt="" />'. _('Bank Reconciliation') . '</p>';
+echo '<style id="bank-reconciliation-modern">
+.bank-reconciliation-page{--br-ink:#172b4d;--br-muted:#66758a;--br-line:#e2e8f0;--br-surface:#fff;--br-soft:#f5f8fc;--br-primary:#2457c5;--br-green:#12805c;color:var(--br-ink);font-family:inherit}
+.bank-reconciliation-page .br-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:0 0 18px;padding:20px 22px;border:1px solid var(--br-line);border-radius:14px;background:linear-gradient(120deg,#f7faff 0%,#fff 72%);box-shadow:0 5px 18px rgba(24,45,78,.05)}
+.bank-reconciliation-page .br-intro h2{margin:0 0 5px;font-size:20px;font-weight:700;letter-spacing:-.35px;color:var(--br-ink)}
+.bank-reconciliation-page .br-intro p{margin:0;color:var(--br-muted);font-size:13px;line-height:1.55}
+.bank-reconciliation-page .br-steps{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.bank-reconciliation-page .br-step{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--br-line);border-radius:9px;background:#fff;color:#596a80;font-size:12px;font-weight:600;white-space:nowrap}
+.bank-reconciliation-page .br-step strong{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#eaf0ff;color:var(--br-primary);font-size:11px}
+.bank-reconciliation-page .br-step:first-child{border-color:#cbd8f7;color:#234da5}
+.bank-reconciliation-page .card{padding:18px;border:1px solid var(--br-line);border-radius:14px;background:var(--br-surface);box-shadow:0 8px 26px rgba(24,45,78,.06)}
+.bank-reconciliation-page .bank-reconciliation-form{width:100%;border:0;border-collapse:separate;border-spacing:9px 8px;margin:0}
+.bank-reconciliation-page .bank-reconciliation-form tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:center}
+.bank-reconciliation-page .bank-reconciliation-form td{min-width:0;padding:0 2px;border:0;vertical-align:middle;color:var(--br-muted);font-size:12px;font-weight:600}
+.bank-reconciliation-page .bank-reconciliation-form td[colspan="3"]{grid-column:span 3}
+.bank-reconciliation-page .bank-reconciliation-form input:not([type=hidden]),.bank-reconciliation-page .bank-reconciliation-form select{box-sizing:border-box;width:100%;min-height:39px;padding:8px 11px;border:1px solid #d5deea;border-radius:8px;background:#fff;color:var(--br-ink);font:inherit;font-size:13px;box-shadow:none}
+.bank-reconciliation-page .bank-reconciliation-form input[readonly]{background:#f4f7fb;color:#53647a}
+.bank-reconciliation-page .bank-reconciliation-form input:focus,.bank-reconciliation-page .bank-reconciliation-form select:focus{outline:0;border-color:#6d91e5;box-shadow:0 0 0 3px rgba(36,87,197,.11)}
+.bank-reconciliation-page .bank-reconciliation-form input[type=button],.bank-reconciliation-page .bank-reconciliation-form input[type=submit]{width:auto;min-width:145px;padding:9px 15px;border:1px solid var(--br-primary);border-radius:8px;background:var(--br-primary);color:#fff;font-weight:700;cursor:pointer}
+.bank-reconciliation-page .bank-reconciliation-form input[type=button]:hover,.bank-reconciliation-page .bank-reconciliation-form input[type=submit]:hover{background:#1947a8}
+.bank-reconciliation-page .bank-reconciliation-form tr:has(#clearedDB) td{padding-top:9px}
+.bank-reconciliation-page .bank-reconciliation-form #clearedDB,.bank-reconciliation-page .bank-reconciliation-form #clearedCR,.bank-reconciliation-page .bank-reconciliation-form #cleared,.bank-reconciliation-page .bank-reconciliation-form #Uncleared{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.bank-reconciliation-page #cleared,.bank-reconciliation-page #clearedDB,.bank-reconciliation-page #clearedCR{background:#f0f7f4!important;border-color:#d4e9df!important;color:#116448!important}
+.bank-reconciliation-page #Uncleared{background:#fff8eb!important;border-color:#f2dfb8!important;color:#8b5b12!important}
+.bank-reconciliation-page #loadbankdata{display:block;margin-top:16px}
+.bank-reconciliation-page #filtereddata{padding:16px;border:1px solid var(--br-line);border-radius:12px;background:#fff}
+.bank-reconciliation-page #filtereddata .centre{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin:0 0 14px}
+.bank-reconciliation-page #filtereddata input[type=submit]{min-height:39px;padding:9px 15px;border:1px solid var(--br-primary);border-radius:8px;background:var(--br-primary);color:#fff;font-weight:700;cursor:pointer}
+.bank-reconciliation-page #filtereddata input[name=refresh]{border-color:#cbd5e1;background:#fff;color:#34445b}
+.bank-reconciliation-page #filtereddata>p{margin:0;overflow-x:auto}
+.bank-reconciliation-page #filtereddata>p>table{width:100%;border:0;border-spacing:12px 0;table-layout:fixed}
+.bank-reconciliation-page #filtereddata>p>table>tbody>tr>td{width:50%;padding:0;border:0;vertical-align:top}
+.bank-reconciliation-page #cashbookdebit,.bank-reconciliation-page #cashbookcredit{width:100%;border:1px solid var(--br-line);border-collapse:separate;border-spacing:0;border-radius:10px;overflow:hidden;background:#fff;font-size:12px}
+.bank-reconciliation-page #cashbookdebit th,.bank-reconciliation-page #cashbookcredit th{padding:10px 9px;background:#f2f5fa;color:#40516a;border-bottom:1px solid var(--br-line);font-size:11px;font-weight:700;text-align:left;white-space:nowrap}
+.bank-reconciliation-page #cashbookdebit td,.bank-reconciliation-page #cashbookcredit td{padding:9px;border-bottom:1px solid #edf1f6;color:#34445b;vertical-align:middle}
+.bank-reconciliation-page #cashbookdebit tbody tr:nth-child(even),.bank-reconciliation-page #cashbookcredit tbody tr:nth-child(even){background:#fafbfd}
+.bank-reconciliation-page #cashbookdebit tbody tr:hover,.bank-reconciliation-page #cashbookcredit tbody tr:hover{background:#f1f6ff}
+.bank-reconciliation-page #cashbookdebit input[type=checkbox],.bank-reconciliation-page #cashbookcredit input[type=checkbox]{width:17px;height:17px;accent-color:var(--br-primary);cursor:pointer}
+.bank-reconciliation-page #cashbookdebit tfoot th,.bank-reconciliation-page #cashbookcredit tfoot th{padding:8px;background:#f7f9fc;color:#718096;font-size:10px}
+.bank-reconciliation-page .number{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.bank-reconciliation-page .br-intro{display:block}.bank-reconciliation-page .br-steps{margin-top:14px;flex-wrap:wrap}.bank-reconciliation-page #filtereddata>p>table,.bank-reconciliation-page #filtereddata>p>table>tbody,.bank-reconciliation-page #filtereddata>p>table>tbody>tr,.bank-reconciliation-page #filtereddata>p>table>tbody>tr>td{display:block;width:100%}.bank-reconciliation-page #cashbookcredit{margin-top:14px}}
+@media(max-width:640px){.bank-reconciliation-page .card{padding:10px}.bank-reconciliation-page .br-intro{padding:15px}.bank-reconciliation-page .bank-reconciliation-form{border-spacing:0}.bank-reconciliation-page .bank-reconciliation-form tr{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.bank-reconciliation-page .bank-reconciliation-form td{grid-column:span 1}.bank-reconciliation-page .bank-reconciliation-form td[colspan="3"]{grid-column:span 1}.bank-reconciliation-page .bank-reconciliation-form input[type=button],.bank-reconciliation-page .bank-reconciliation-form input[type=submit]{width:100%;min-width:0}.bank-reconciliation-page #filtereddata{padding:9px}.bank-reconciliation-page #filtereddata .centre{justify-content:stretch}.bank-reconciliation-page #filtereddata input[type=submit]{flex:1}}
+</style>';
+echo '<div class="bank-reconciliation-page"><div class="br-intro"><div><h2>Bank statement matching</h2><p>Select the bank account, enter the statement closing details, then match cashbook transactions against the statement.</p></div><div class="br-steps"><span class="br-step"><strong>1</strong> Accept Selection</span><span class="br-step"><strong>2</strong> Load Bank Data</span></div></div>';
 echo '<form autocomplete="off" action="'. htmlspecialchars($_SERVER['PHP_SELF'],ENT_QUOTES,'UTF-8') .'" method="post"><input autocomplete="false" name="hidden" type="text" style="display:none;"><input autocomplete="false" name="hidden" type="text" style="display:none;">';
 echo '<div class="card">';
 echo '<input type="hidden" name="FormID" value="'.$_SESSION['FormID'].'"/>';
@@ -255,7 +298,7 @@ function GetAllCleared(value) {
 }
 </script>';
 
-include('includes/footer.inc');
+echo '</div>';\n\ninclude('includes/footer.inc');
 
 Function UpdateStatus(){
     Global $db;
